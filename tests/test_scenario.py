@@ -23,6 +23,16 @@ class OperatorScenario(unittest.TestCase):
         self.assertTrue(app.recent_actions())
         self.assertTrue(all(step.action in ACTIONS for step in steps))
 
+    def test_shadow_rollout_scenario_reaches_cancellation(self):
+        app = Application(self.path, configure, ACTIONS)
+        steps = load_steps("fixtures/shadow-rollout.json")
+        self.assertEqual(play(app, steps)["passed"], len(steps))
+        timeline = app.dispatch("shadow-rollout-timeline",
+                                {"batch": "handoff-oct"})[0]["rollout"]
+        self.assertEqual(timeline["status"], "cancelled")
+        self.assertEqual([event["kind"] for event in timeline["events"]],
+                         ["go_live", "cancel_go_live"])
+
     def test_cli_returns_json_even_for_action_errors(self):
         first_step = load_steps("fixtures/demo.json")[0]
         completed = subprocess.run(

@@ -25,3 +25,11 @@
 | 19 | `ingest-swatch` | admitted |
 | 20 | `recall-dye-lots` | total |
 | 21 | `blend-proposal-history` | 动作执行成功 |
+
+## 换版影子评估演示
+
+`python3 -m service --db state/shadow.sqlite3 demo --scenario fixtures/shadow-rollout.json`
+演示权重换版的完整链路：暂存新旧两版政策与证书 → 两条交班询单冻结双榜头名 →
+四条验染回执使新版通过率严格领先（2/2 对 1/2）→ 排期待上线 → 晚到更正使新版不再
+领先 → 待上线安排自动撤销，时间线留下 `go_live` 与 `cancel_go_live` 两个事件，
+最后回读已答询单的双榜头名与回执。

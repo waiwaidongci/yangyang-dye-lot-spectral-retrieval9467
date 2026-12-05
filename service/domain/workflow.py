@@ -1,5 +1,5 @@
 """Register dye lot spectral retrieval business actions."""
-from . import spectral_profiles, swatches, stock_certificates, spectral_search, blend_proposals
+from . import spectral_profiles, swatches, stock_certificates, spectral_search, blend_proposals, rollout
 
 
 def configure(db):
@@ -7,6 +7,7 @@ def configure(db):
     swatches.configure(db)
     stock_certificates.configure(db)
     blend_proposals.configure(db)
+    rollout.configure(db)
 
 
 ACTIONS = {
@@ -32,5 +33,15 @@ ACTIONS = {
     "blend-proposal-history": blend_proposals.history,
     "audit-lot-certificates": stock_certificates.certificate_gaps,
     "spectral-tolerance": spectral_search.spectral_tolerance,
+    "open-shadow-trial": rollout.trial,
+    "record-dye-check": rollout.receipt,
+    "shadow-batch-scoreboard": rollout.batch_read,
+    "shadow-inquiry": rollout.inquiry_read,
+    "schedule-shadow-go-live": rollout.schedule,
+    "confirm-shadow-go-live": rollout.go_live,
+    "shadow-rollout-timeline": rollout.timeline_read,
+    "shadow-effective-policy": rollout.effective_read,
 }
-REPLAY_ACTIONS = ('stage-spectrum-profile', 'activate-spectrum-profile', 'ingest-swatch', 'certify-lot')
+REPLAY_ACTIONS = ('stage-spectrum-profile', 'activate-spectrum-profile', 'ingest-swatch',
+                  'certify-lot', 'open-shadow-trial', 'record-dye-check',
+                  'schedule-shadow-go-live', 'confirm-shadow-go-live')

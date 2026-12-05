@@ -15,6 +15,12 @@ python3 -m service --db state/demo.sqlite3 serve
 
 使用 Python 3.11.2。CLI、HTTP 服务和测试仅依赖标准库。已有 pytest 的环境可直接执行 `pytest -q`。
 
+权重换版的双榜影子评估演示（含验染回执、排期、晚到更正撤销）：
+
+```sh
+python3 -m service --db state/shadow.sqlite3 demo --scenario fixtures/shadow-rollout.json
+```
+
 ## 容器
 
 ```sh

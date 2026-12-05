@@ -29,3 +29,41 @@ Content-Type: application/json
     "max_delta": 400
   }
 }
+
+###
+
+POST {{base}}/v1/actions/open-shadow-trial
+Content-Type: application/json
+
+{
+  "batch": "handoff-oct",
+  "inquiry_ref": "q1",
+  "day": "2026-10-09",
+  "recorded_at": "2026-10-09T08:00:00",
+  "new_version": "autumn",
+  "criteria": {
+    "fiber": "cotton",
+    "target": [1200, 1470, 1800, 2010, 2500, 2700],
+    "grams": 7000
+  }
+}
+
+###
+
+POST {{base}}/v1/actions/record-dye-check
+Content-Type: application/json
+
+{
+  "batch": "handoff-oct",
+  "inquiry_ref": "q1",
+  "arm": "new",
+  "passed": true,
+  "recorded_at": "2026-10-10T08:30:00"
+}
+
+###
+
+POST {{base}}/v1/actions/shadow-batch-scoreboard
+Content-Type: application/json
+
+{"batch": "handoff-oct"}

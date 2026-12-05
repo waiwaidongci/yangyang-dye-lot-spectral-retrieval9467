@@ -26,7 +26,7 @@ def criteria(data, active):
 
 def ticket(active, record, control, query, proof):
     return payload_hash({
-        "policy": active["digest"], "activation": active["activation"],
+        "policy": active["digest"], "activation": active.get("activation"),
         "source": record["checksum"], "revision": record["revision"],
         "key": record["key"], "channel": active["channel"],
         "control": control["control_digest"], "generation": control["control_version"],
@@ -34,10 +34,10 @@ def ticket(active, record, control, query, proof):
     })
 
 
-def evaluate(db, data, only=None):
+def evaluate(db, data, only=None, profile=None):
     channel = policy.channel_of(data)
     day = policy.day_of(data["day"])
-    active = policy.current(db, channel, day)
+    active = policy.current(db, channel, day) if profile is None else policy.definition(db, channel, profile)
     query = criteria(data, active)
     if only is None:
         records = collection.active_records(db, channel)
@@ -60,7 +60,7 @@ def evaluate(db, data, only=None):
             continue
         hits.append({
             "key": record["key"], "revision": record["revision"],
-            "policy_version": active["version"], "activation": active["activation"],
+            "policy_version": active["version"], "activation": active.get("activation"),
             "control_version": control["control_version"], "score": round(score, 12),
             "proof": proof, "token": ticket(active, record, control, query, proof),
         })

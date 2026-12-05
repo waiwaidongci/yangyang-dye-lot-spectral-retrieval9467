@@ -1,0 +1,181 @@
+[
+  {
+    "action": "stage-spectrum-profile",
+    "data": {
+      "version": "weight-v1",
+      "settings": {
+        "fibers": ["cotton"],
+        "weights": [1, 1, 1, 1, 1, 1],
+        "max_delta": 400
+      }
+    },
+    "expect": {"version": "weight-v1"}
+  },
+  {
+    "action": "activate-spectrum-profile",
+    "data": {"version": "weight-v1", "starts": "2026-10-01"},
+    "expect": {"activation": 1}
+  },
+  {
+    "action": "stage-spectrum-profile",
+    "data": {
+      "version": "weight-v2",
+      "settings": {
+        "fibers": ["cotton"],
+        "weights": [1, 1, 50, 1, 1, 1],
+        "max_delta": 400
+      }
+    },
+    "expect": {"version": "weight-v2"}
+  },
+  {
+    "action": "ingest-swatch",
+    "data": {
+      "key": "LOT-A",
+      "revision": 1,
+      "data": {
+        "fiber": "cotton",
+        "recipe": "INK-A",
+        "reflectance": [1000, 1000, 1020, 1000, 1000, 1000],
+        "sampled": "2026-09-01"
+      }
+    },
+    "expect": {"admitted": true}
+  },
+  {
+    "action": "ingest-swatch",
+    "data": {
+      "key": "LOT-B",
+      "revision": 1,
+      "data": {
+        "fiber": "cotton",
+        "recipe": "INK-B",
+        "reflectance": [1050, 1050, 1000, 1050, 1050, 1050],
+        "sampled": "2026-09-01"
+      }
+    },
+    "expect": {"admitted": true}
+  },
+  {
+    "action": "certify-lot",
+    "data": {
+      "key": "LOT-A",
+      "version": 1,
+      "starts": "2026-10-02",
+      "config": {
+        "passed": true,
+        "certified_revision": 1,
+        "stock_grams": 9000,
+        "through": "2026-12-31"
+      }
+    },
+    "expect": {"control_version": 1}
+  },
+  {
+    "action": "certify-lot",
+    "data": {
+      "key": "LOT-B",
+      "version": 1,
+      "starts": "2026-10-02",
+      "config": {
+        "passed": true,
+        "certified_revision": 1,
+        "stock_grams": 9000,
+        "through": "2026-12-31"
+      }
+    },
+    "expect": {"control_version": 1}
+  },
+  {
+    "action": "open-shadow-trial",
+    "data": {
+      "batch": "handoff-oct",
+      "inquiry_ref": "q1",
+      "day": "2026-10-09",
+      "recorded_at": "2026-10-09T08:00:00",
+      "criteria": {
+        "fiber": "cotton",
+        "target": [1000, 1000, 1000, 1000, 1000, 1000],
+        "grams": 100
+      },
+      "new_version": "weight-v2"
+    },
+    "expect": {"counted": false, "old_version": "weight-v1", "new_version": "weight-v2"}
+  },
+  {
+    "action": "open-shadow-trial",
+    "data": {
+      "batch": "handoff-oct",
+      "inquiry_ref": "q2",
+      "day": "2026-10-09",
+      "recorded_at": "2026-10-09T09:00:00",
+      "criteria": {
+        "fiber": "cotton",
+        "target": [1000, 1000, 1000, 1000, 1000, 1000],
+        "grams": 100
+      },
+      "new_version": "weight-v2"
+    },
+    "expect": {"counted": false}
+  },
+  {
+    "action": "record-dye-check",
+    "data": {
+      "batch": "handoff-oct", "inquiry_ref": "q1", "arm": "old",
+      "passed": false, "recorded_at": "2026-10-10T08:00:00"
+    },
+    "expect": {"counted": false}
+  },
+  {
+    "action": "record-dye-check",
+    "data": {
+      "batch": "handoff-oct", "inquiry_ref": "q1", "arm": "new",
+      "passed": true, "recorded_at": "2026-10-10T08:30:00"
+    },
+    "expect": {"counted": true}
+  },
+  {
+    "action": "record-dye-check",
+    "data": {
+      "batch": "handoff-oct", "inquiry_ref": "q2", "arm": "old",
+      "passed": true, "recorded_at": "2026-10-10T09:00:00"
+    },
+    "expect": {"counted": false}
+  },
+  {
+    "action": "record-dye-check",
+    "data": {
+      "batch": "handoff-oct", "inquiry_ref": "q2", "arm": "new",
+      "passed": true, "recorded_at": "2026-10-10T09:30:00"
+    },
+    "expect": {"counted": true}
+  },
+  {
+    "action": "shadow-batch-scoreboard",
+    "data": {"batch": "handoff-oct"},
+    "expect": {"counted": 2, "old_passed": 1, "new_passed": 2, "new_wins": true, "pending": []}
+  },
+  {
+    "action": "schedule-shadow-go-live",
+    "data": {"batch": "handoff-oct", "starts": "2026-11-01", "reason": "band-3 reweight"},
+    "expect": {"status": "scheduled"}
+  },
+  {
+    "action": "record-dye-check",
+    "data": {
+      "batch": "handoff-oct", "inquiry_ref": "q2", "arm": "new",
+      "passed": false, "recorded_at": "2026-10-12T08:00:00"
+    },
+    "expect": {"counted": true}
+  },
+  {
+    "action": "shadow-rollout-timeline",
+    "data": {"batch": "handoff-oct"},
+    "expect": {"batch": "handoff-oct"}
+  },
+  {
+    "action": "shadow-inquiry",
+    "data": {"batch": "handoff-oct", "inquiry_ref": "q1"},
+    "expect": {"counted": true}
+  }
+]
